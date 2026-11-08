@@ -153,10 +153,14 @@ public sealed class PocketBaseClient
         T record)
         where T : new()
     {
+        var filter = $"{field}='{value}'";
+        Console.WriteLine($"{nameof(collection)} :>> {collection}");
+        Console.WriteLine($"{nameof(filter)} :>> {filter}");
+
         var existing =
             await Query(
                 collection,
-                $"{field}='{value}'");
+                filter);
 
 
         if (existing.items.Count == 0)
